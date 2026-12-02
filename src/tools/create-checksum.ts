@@ -7,9 +7,9 @@ export function registerCreateChecksumTool(server: McpServer): void {
     'create_checksum',
     'Compute SHA-256 checksum for parameters or a full rule object.',
     {
-      params: z.record(z.unknown()).optional().describe('Parameters to hash'),
+      params: z.record(z.string(), z.unknown()).optional().describe('Parameters to hash'),
       rule: z
-        .record(z.unknown())
+        .record(z.string(), z.unknown())
         .optional()
         .describe(
           'Full rule object to compute checksum for (checksum field is excluded from hash)',

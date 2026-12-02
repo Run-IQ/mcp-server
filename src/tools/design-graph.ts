@@ -40,7 +40,7 @@ const ActionSchema = z.discriminatedUnion('action', [
       .optional()
       .describe('Output port definitions'),
     meta: z
-      .record(z.unknown())
+      .record(z.string(), z.unknown())
       .optional()
       .describe('Node metadata (enrichConfig, mergeConfig, etc.)'),
   }),

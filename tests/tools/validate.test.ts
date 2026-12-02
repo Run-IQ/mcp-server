@@ -3,7 +3,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { computeRuleChecksum } from '@run-iq/core';
 import { createEngine } from '../../src/engine.js';
 import { registerValidateRulesTool } from '../../src/tools/validate.js';
-import { callTool } from '../helpers.js';
+import { callTool, callToolRaw } from '../helpers.js';
 import { mockBundle } from '../mocks.js';
 
 function makeRule(overrides: Record<string, unknown> = {}) {
@@ -104,5 +104,19 @@ describe('validate_rules tool (plugin-aware)', () => {
     const entry = (result.entries as Array<{ valid: boolean; errors: string[] }>)[0]!;
     expect(entry.valid).toBe(false);
     expect(entry.errors.some((e: string) => e.includes('not found'))).toBe(true);
+  });
+
+  it('reports Zod schema issues for malformed rules', async () => {
+    const { models, descriptorRegistry } = createEngine([mockBundle]);
+    const server = new McpServer({ name: 'test', version: '0.0.1' });
+    registerValidateRulesTool(server, models, descriptorRegistry.getAll());
+
+    const result = await callToolRaw(server, 'validate_rules', {
+      rules: [{ id: 42 }],
+    });
+
+    expect(result.content[0]!.text).toContain(
+      'id: Invalid input: expected string, received number',
+    );
   });
 });

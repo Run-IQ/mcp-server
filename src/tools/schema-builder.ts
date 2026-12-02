@@ -33,7 +33,7 @@ export function buildCreateRuleSchema(
   const shape: Record<string, z.ZodTypeAny> = {
     id: z.string().describe('Unique rule identifier'),
     model: z.string().describe('Calculation model name (e.g. FLAT_RATE, PROGRESSIVE_BRACKET)'),
-    params: z.record(z.unknown()).describe('Model-specific parameters'),
+    params: z.record(z.string(), z.unknown()).describe('Model-specific parameters'),
     priority: z
       .number()
       .int()

@@ -14,7 +14,7 @@ export function registerInspectRuleTool(
     'inspect_rule',
     'Analyze a single Run-IQ rule in detail: checksum, model, active dates, params, and plugin-specific fields.',
     {
-      rule: z.record(z.unknown()).describe('A single Rule JSON object to inspect'),
+      rule: z.record(z.string(), z.unknown()).describe('A single Rule JSON object to inspect'),
       effectiveDate: z
         .string()
         .optional()

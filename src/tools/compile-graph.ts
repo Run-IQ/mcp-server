@@ -12,7 +12,9 @@ export function registerCompileGraphTool(
     'compile_graph',
     'Compile a Decision Graph (DGGraph) into an executable CompiledGraph. Performs static validation (cycles, ports, wiring, policies). Returns the compiled graph hash, level count, and any warnings.',
     {
-      graph: z.record(z.unknown()).describe('The DGGraph JSON object (nodes, edges, meta)'),
+      graph: z
+        .record(z.string(), z.unknown())
+        .describe('The DGGraph JSON object (nodes, edges, meta)'),
       strict: z.boolean().optional().describe('If true, warnings become errors. Default: false'),
     },
     async (args) => {

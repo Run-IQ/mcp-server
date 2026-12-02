@@ -9,16 +9,19 @@ export function registerEvaluateTool(server: McpServer, engine: PPEEngine): void
     'evaluate',
     'Evaluate Run-IQ rules against input data in dry-run mode. Returns the computed value, breakdown per rule, applied/skipped rules, and execution trace.',
     {
-      rules: z.array(z.record(z.unknown())).max(100).describe('Array of Rule JSON objects'),
+      rules: z
+        .array(z.record(z.string(), z.unknown()))
+        .max(100)
+        .describe('Array of Rule JSON objects'),
       input: z
         .object({
-          data: z.record(z.unknown()).describe('Input data for evaluation'),
+          data: z.record(z.string(), z.unknown()).describe('Input data for evaluation'),
           requestId: z.string().describe('Unique request identifier'),
           meta: z.object({
             tenantId: z.string().describe('Tenant identifier'),
             userId: z.string().optional().describe('User identifier'),
             tags: z.array(z.string()).optional().describe('Tags for rule filtering'),
-            context: z.record(z.unknown()).optional().describe('Additional context'),
+            context: z.record(z.string(), z.unknown()).optional().describe('Additional context'),
             effectiveDate: z
               .string()
               .optional()

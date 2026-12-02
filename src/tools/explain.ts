@@ -29,7 +29,7 @@ const EvaluationResultSchema = {
       trace: z
         .object({
           totalDurationMs: z.number(),
-          steps: z.array(z.record(z.unknown())).optional(),
+          steps: z.array(z.record(z.string(), z.unknown())).optional(),
         })
         .optional(),
     })

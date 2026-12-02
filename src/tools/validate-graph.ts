@@ -137,7 +137,7 @@ export function registerValidateGraphTool(server: McpServer): void {
     'validate_graph',
     'Perform lightweight structural validation on a DGGraph without full compilation. Checks for: orphan edges, isolated nodes, self-loops, missing configurations (model, enrichConfig, subGraphConfig), merge node parents, and duplicate IDs.',
     {
-      graph: z.record(z.unknown()).describe('DGGraph JSON to validate'),
+      graph: z.record(z.string(), z.unknown()).describe('DGGraph JSON to validate'),
     },
     async (args) => {
       try {

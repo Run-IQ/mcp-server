@@ -19,10 +19,10 @@ export function registerExecuteGraphTool(
         .optional()
         .describe('Hash of a previously compiled graph (from compile_graph)'),
       graph: z
-        .record(z.unknown())
+        .record(z.string(), z.unknown())
         .optional()
         .describe('Inline DGGraph JSON — will be compiled on-the-fly if no graphHash'),
-      input: z.record(z.unknown()).describe('Input data for the graph execution'),
+      input: z.record(z.string(), z.unknown()).describe('Input data for the graph execution'),
       meta: z
         .object({
           requestId: z.string().describe('Unique request identifier'),

@@ -34,7 +34,7 @@ export function registerValidateRulesTool(
     'Validate the structure, checksum, model params, and plugin-specific fields of Run-IQ rules.',
     {
       rules: z
-        .array(z.record(z.unknown()))
+        .array(z.record(z.string(), z.unknown()))
         .max(100)
         .describe('Array of Rule JSON objects to validate'),
     },
@@ -49,7 +49,7 @@ export function registerValidateRulesTool(
           entries.push({
             ruleId,
             valid: false,
-            errors: parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`),
+            errors: parsed.error.issues.map((e) => `${e.path.join('.')}: ${e.message}`),
           });
           continue;
         }

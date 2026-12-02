@@ -53,7 +53,7 @@ export function registerInspectGraphTool(
     'Inspect a Decision Graph structure. Returns a Mermaid diagram, statistics (node counts by type, conditional edges, merge points), port listings, and root/leaf identification.',
     {
       graphHash: z.string().optional().describe('Hash of a compiled graph'),
-      graph: z.record(z.unknown()).optional().describe('Inline DGGraph JSON'),
+      graph: z.record(z.string(), z.unknown()).optional().describe('Inline DGGraph JSON'),
     },
     async (args) => {
       try {

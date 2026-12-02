@@ -7,13 +7,13 @@ import { sanitizeMcpInput } from '../utils/sanitizer.js';
 const ScenarioSchema = z.object({
   label: z.string().describe('Human-readable scenario label'),
   input: z.object({
-    data: z.record(z.unknown()),
+    data: z.record(z.string(), z.unknown()),
     requestId: z.string(),
     meta: z.object({
       tenantId: z.string(),
       userId: z.string().optional(),
       tags: z.array(z.string()).optional(),
-      context: z.record(z.unknown()).optional(),
+      context: z.record(z.string(), z.unknown()).optional(),
       effectiveDate: z.string().optional(),
     }),
   }),
@@ -25,7 +25,7 @@ export function registerSimulateTool(server: McpServer, engine: PPEEngine): void
     'Compare N scenarios using the same rules. Evaluates each scenario independently and returns side-by-side results for comparison.',
     {
       rules: z
-        .array(z.record(z.unknown()))
+        .array(z.record(z.string(), z.unknown()))
         .max(100)
         .describe('Array of Rule JSON objects (shared across all scenarios)'),
       scenarios: z.array(ScenarioSchema).min(1).max(20).describe('Array of scenarios to compare'),

@@ -5,7 +5,7 @@ import type { GraphStore } from '../engine.js';
 
 const ScenarioSchema = z.object({
   label: z.string().describe('Human-readable scenario label'),
-  input: z.record(z.unknown()).describe('Input data for this scenario'),
+  input: z.record(z.string(), z.unknown()).describe('Input data for this scenario'),
   meta: z.object({
     requestId: z.string().describe('Unique request identifier'),
     tenantId: z.string().describe('Tenant identifier'),
@@ -24,7 +24,7 @@ export function registerSimulateGraphTool(
     'Compare N scenarios using the same Decision Graph. Executes each scenario independently and returns side-by-side results for comparison.',
     {
       graphHash: z.string().optional().describe('Hash of a previously compiled graph'),
-      graph: z.record(z.unknown()).optional().describe('Inline DGGraph JSON'),
+      graph: z.record(z.string(), z.unknown()).optional().describe('Inline DGGraph JSON'),
       scenarios: z
         .array(ScenarioSchema)
         .min(1)
